@@ -81,7 +81,7 @@ if __name__ == '__main__':
             for g, mk, ls in ((0.5, '^', ':'), (0.7, 's', '--'), (1.0, 'o', '-')):
                 if (w_, g) in V:
                     q = sorted(V[w_, g], key=lambda t: t[0]); ax[0].plot([a for a, _ in q], [v.mean() for _, v in q], ls, marker=mk, ms=4, lw=1, color=col, mfc=col if g == 1 else 'w')
-        for x, y, t, c in ((1.25, 0.3, 'nothing\ndamped', '0.4'), (5.4, 0.42, '$w=0.4$', '#2171b5'), (6.6, 0.97, '$w=0.33$', '#7f2704')):
+        for x, y, t, c in ((1.25, 0.3, 'nothing\ndamped', '0.4'), (4.2, 0.72, '$w=0.4$', '#2171b5'), (6.6, 0.97, '$w=0.33$', '#7f2704')):
             ax[0].text(x, y, t, fontsize=7, color=c)
         for g, mk in ((0.5, '^'), (0.7, 's'), (1.0, 'o')):
             ax[0].plot([], [], 'k', ls='', marker=mk, ms=4, mfc='k' if g == 1 else 'w', label=rf'$g_2={g:g}$')
