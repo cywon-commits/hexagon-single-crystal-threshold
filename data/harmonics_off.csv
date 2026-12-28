@@ -1,0 +1,60 @@
+damping,eps0,g2,R_sqrt_eps0_over_a,n_single of 48
+Swift-Hohenberg,0.098,0.7,0.9,47
+Swift-Hohenberg,0.098,0.7,1.3,45
+Swift-Hohenberg,0.098,0.7,1.7,45
+Swift-Hohenberg,0.098,0.7,2.1,45
+Swift-Hohenberg,0.098,0.7,2.6,38
+Swift-Hohenberg,0.098,0.7,3.2,28
+Swift-Hohenberg,0.1445,0.85,0.9,46
+Swift-Hohenberg,0.1445,0.85,1.3,46
+Swift-Hohenberg,0.1445,0.85,1.7,40
+Swift-Hohenberg,0.1445,0.85,2.1,39
+Swift-Hohenberg,0.1445,0.85,2.6,30
+Swift-Hohenberg,0.1445,0.85,3.2,9
+Swift-Hohenberg,0.2,1.0,0.9,46
+Swift-Hohenberg,0.2,1.0,1.3,45
+Swift-Hohenberg,0.2,1.0,1.7,38
+Swift-Hohenberg,0.2,1.0,2.1,30
+Swift-Hohenberg,0.2,1.0,2.6,11
+Swift-Hohenberg,0.2,1.0,3.2,0
+Swift-Hohenberg,0.288,1.2,0.9,39
+Swift-Hohenberg,0.288,1.2,1.3,37
+Swift-Hohenberg,0.288,1.2,1.7,26
+Swift-Hohenberg,0.288,1.2,2.1,11
+Swift-Hohenberg,0.288,1.2,2.6,0
+Swift-Hohenberg,0.288,1.2,3.2,0
+Swift-Hohenberg,0.392,1.4,0.9,17
+Swift-Hohenberg,0.392,1.4,1.3,26
+Swift-Hohenberg,0.392,1.4,1.7,10
+Swift-Hohenberg,0.392,1.4,2.1,0
+Swift-Hohenberg,0.392,1.4,2.6,0
+Swift-Hohenberg,0.392,1.4,3.2,0
+harmonics off,0.098,0.7,1.3,47
+harmonics off,0.098,0.7,1.7,46
+harmonics off,0.098,0.7,2.1,46
+harmonics off,0.098,0.7,2.6,43
+harmonics off,0.098,0.7,3.2,42
+harmonics off,0.098,0.7,4.0,25
+harmonics off,0.2,1.0,1.3,46
+harmonics off,0.2,1.0,1.7,45
+harmonics off,0.2,1.0,2.1,40
+harmonics off,0.2,1.0,2.6,38
+harmonics off,0.2,1.0,3.2,27
+harmonics off,0.2,1.0,4.0,13
+harmonics off,0.392,1.4,1.3,46
+harmonics off,0.392,1.4,1.7,45
+harmonics off,0.392,1.4,2.1,40
+harmonics off,0.392,1.4,2.6,29
+harmonics off,0.392,1.4,3.2,21
+harmonics off,0.392,1.4,4.0,6
+harmonics off,0.1,1.0,2.1,45
+harmonics off,0.1,1.0,2.6,44
+harmonics off,0.1,1.0,3.2,44
+harmonics off,0.1,1.0,4.0,39
+harmonics off,0.1,1.0,5.0,15
+harmonics off,0.4,1.0,1.3,46
+harmonics off,0.4,1.0,1.7,46
+harmonics off,0.4,1.0,2.1,40
+harmonics off,0.4,1.0,2.6,30
+harmonics off,0.4,1.0,3.2,22
+harmonics off,0.4,1.0,4.0,5
