@@ -16,7 +16,8 @@ and note-section numbers are unchanged, so they have gaps.
   reverse gives 33. The field outside the nucleus is not needed.
 - **Threshold radius.** Half of the runs are single at $R_{1/2}\approx1.8\,k\xi^2=7.2k/\varepsilon_0$, up to a weak function of
   $\varepsilon_0/g_2^2$ and a ceiling at $g_2>1$. The $k$-free scaling of the amplitude equations, $R\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$,
-  fails and is not approached down to $g_2=0.35$. The origin of the law is open.
+  fails and is not approached down to $g_2=0.35$. It holds once every wave more than 0.4 off the critical ring is damped, with a constant that
+  depends on the cut. At $g_2=1$ the largest part comes from waves 0.35-0.5 off the ring, which only two misoriented grains can make.
 - **Threshold speed of a ramp**: 0.120, 0.150, 0.156 for $\mu=10^{-3}$, $3\times10^{-4}$, $10^{-4}$, nearly independent of the ramp rate.
 - **For an experiment**: a surround at 1/10 of the central $\varepsilon$ is nearly harmless at any width tested, 1/4 costs a third of the single
   crystals, 1/2 all of them ($\varepsilon_0=0.2$, $g_2=1$).
@@ -120,6 +121,10 @@ The $\mu$ independence of the threshold speed was found in 34, withdrawn in 42 a
     for $\varepsilon_0=0.1$-$0.4$; the misfit at 0.3 was an error of the fitted formula.
     Recomputed: threshold speeds 0.120, 0.150, 0.156 (46); constants 1.84 frozen, 1.41 growing (48; the growing disc with one spot is withdrawn);
     swap 36, 33, 0, 0 of 48 and power of $k$ 1.25 (1.13-1.41) (49).
+55. **Off-ring waves break the scaling law.** Keeping only $||\mathbf k|-1|<w$, the verdicts for $g_2=0.7$ and 1 fall on one curve at $w=0.4$ and 0.33, with
+    half values 4.5 a and 8.6 a (above 10 a at $w=0.27$), so a threshold exists. In the full equation at $g_2=1$, $R\sqrt{\varepsilon_0}=2.6$ and 3.2 a (11 and 0 of 48 single),
+    damping only 0.35-0.5 off the ring gives 47 and 45, damping the lattice harmonics (> 0.65) 36 and 29, damping 0.5-0.65 only 20 and 3. Waves of two grains misoriented
+    by $\delta\le30^\circ$ mix into $|\mathbf k|=2\cos(60^\circ\mp\delta/2)$, at most 0.48 off the ring. The cut does not select the misorientation of the boundaries.
 
 ## Layout
 
@@ -150,6 +155,8 @@ scripts/53_weak_surround.py        run | (none: data/weak_surround.csv)  weak su
 scripts/54_harmonic_correction.py  run | (none: data/harmonic_correction.csv, fig47; needs 53)  harmonics on and off against eps0; ~40 min
 scripts/55_residual_k.py           run | (none: data/residual_k.csv; needs 51)  strength and window of the damping; ~10 min
 scripts/56_small_g2.py             run | (none: data/small_g2.csv, fig48; needs 48, 51, 55)  constant eps0/g2^2 down to g2 = 0.35; ~75 min
+scripts/57_offring_waves.py        run | (none: data/offring_waves.csv, fig49; needs 48, 51, 55)  narrow rings, selective damping; ~50 min
+scripts/58_misorientation.py       run | (none: data/misorientation.csv; needs 57)  angles of the surviving boundaries; ~10 min
 figures/   committed figures      data/   small result tables (CSV)      cache/   regenerable intermediates (git-ignored)
 ```
 
