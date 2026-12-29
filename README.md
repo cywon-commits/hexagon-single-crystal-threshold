@@ -14,10 +14,9 @@ and note-section numbers are unchanged, so they have gaps.
 
 - **The verdict falls after nucleation.** Changing the disc radius from 4a to 8a at nucleation takes 36 of 48 single crystals to 0; the
   reverse gives 33. The field outside the nucleus is not needed.
-- **Threshold radius.** Half of the runs are single at $R_{1/2}\approx1.8\,k\xi^2=7.2k/\varepsilon_0$, up to a weak function of
-  $\varepsilon_0/g_2^2$ and a ceiling at $g_2>1$. The $k$-free scaling of the amplitude equations, $R\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$,
-  fails and is not approached down to $g_2=0.35$. Two things break it: the waves off the
-  critical ring, which enter through $\kappa=g_2^2/k^4$ alone and dominate at $g_2\gtrsim0.7$, and a weak dependence ($g_2^{-0.27}$) left in the ring itself.
+- **Threshold radius.** As $g_2^2/k^4\to0$ the threshold obeys the scaling law of the amplitude equations, $R_{1/2}\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$, with
+  $F(0.2)\approx4.5a$ and $F(0.4)\approx3.7a$. Waves off the critical ring, which enter through $\kappa=g_2^2/k^4$, lower it: to about half at $g_2=1$, where
+  $R_{1/2}\approx1.8\,k\xi^2$ is a useful empirical formula. The size of $F$ is not derived.
 - **Threshold speed of a ramp**: 0.120, 0.150, 0.156 for $\mu=10^{-3}$, $3\times10^{-4}$, $10^{-4}$, nearly independent of the ramp rate.
 - **For an experiment**: a surround at 1/10 of the central $\varepsilon$ is nearly harmless at any width tested, 1/4 costs a third of the single
   crystals, 1/2 all of them ($\varepsilon_0=0.2$, $g_2=1$).
@@ -126,6 +125,9 @@ The $\mu$ independence of the threshold speed was found in 34, withdrawn in 42 a
     of this result, with smooth masks, named waves 0.35-0.5 off the ring as the main cause; the mask edge was damping the ring. Withdrawn.)
 56. **One-parameter theory.** After rescaling, the off-ring waves always appear multiplied by $\kappa=g_2^2/k^4$. Changing only the off-ring decay by $g_0^2/\kappa$ at a fixed
     ring value $g_0$ predicts the thresholds of the full equation at $g_2=\sqrt\kappa$ without a fit: within 5 % for $\sqrt\kappa=0.7$-1, 8-18 % low at 0.5, 24 % low at 1.4.
+57. **Small-$g_2$ limit and other $\varepsilon_0/g_2^2$ (corrects 54).** The order had been measured above a fixed amplitude 0.15; with 0.15 $g_2$ the half value at $g_2=0.35$ is 4.41 a, not
+    above 4.6 a, and equals that of the ring-only equation (4.40 a). Both extrapolate to the same $F$ (4.6 and 4.4 a at $\varepsilon_0/g_2^2=0.2$, 3.6 and 3.7 a at 0.4). The
+    one-parameter theory holds at 0.1, 0.2 and 0.4 within 25 %. Time step (down to 0.125) and grid ($\pi/6$) do not change the counts.
 
 ## Layout
 
@@ -155,9 +157,11 @@ scripts/52_front_lag.py            run | shelf | (none: data/disc_shapes.csv, fi
 scripts/53_weak_surround.py        run | (none: data/weak_surround.csv)  weak surround in the full equation; ~15 min
 scripts/54_harmonic_correction.py  run | (none: data/harmonic_correction.csv, fig47; needs 53)  harmonics on and off against eps0; ~40 min
 scripts/55_residual_k.py           run | (none: data/residual_k.csv; needs 51)  strength and window of the damping; ~10 min
-scripts/56_small_g2.py             run | (none: data/small_g2.csv, fig48; needs 48, 51, 55)  constant eps0/g2^2 down to g2 = 0.35; ~75 min
+scripts/56_small_g2.py             run | (none: data/small_g2.csv)  constant eps0/g2^2 down to g2 = 0.35; ~75 min
 scripts/57_offring_waves.py        run | (none: data/offring_waves.csv, fig49; needs 48, 51, 55)  narrow rings, selective damping; ~50 min
 scripts/59_one_parameter_theory.py run | (none: data/one_parameter_theory.csv, fig50; needs 48, 56, 57)  off-ring waves as one parameter; ~35 min
+scripts/60_second_e_and_checks.py  run A|B|C|D | (none: data/second_e.csv, fig51)  other eps0/g2^2, small g2, checks of the method; ~3 h; needs gcc and pyfftw
+src/c/sh_etd.c                     time stepper of script 60 (compiled on first use)
 figures/   committed figures      data/   small result tables (CSV)      cache/   regenerable intermediates (git-ignored)
 ```
 
