@@ -28,7 +28,7 @@ def track(e0, x, rho, g=0.35, delta=30.0, q=1.5, shape=lambda s: 1 - s, W=3.0):
                 M[b + j] = (E - 6 * S + 3 * I[b + j]) * U[b + j] + 2 * np.conj(U[b + (j + 1) % 3] * U[b + (j + 2) % 3])
         Uk = Ex * Uk + P * sf.fft2(M); U = sf.ifft2(Uk)
         if t % int(1 / e0 / dt) == 0:
-            I = np.abs(U) ** 2; a, b_ = I[:3].sum(0), I[3:].sum(0); ok = (a + b_) > 0.01; m = ok & (b_ > a); out.append((t * dt * e0, m.sum() * q * q / 12 / (4 / e0), np.median(r[m]) / R if m.any() else 0, np.sqrt(ok.sum() * q * q / np.pi) / R))
+            I = np.abs(U) ** 2; a, b_ = I[:3].sum(0), I[3:].sum(0); ok = (a + b_) > 0.01; m = ok & (b_ > a); out.append((t * dt * e0, m.sum() * q * q / 6 / (4 / e0), np.median(r[m]) / R if m.any() else 0, np.sqrt(ok.sum() * q * q / np.pi) / R))
     return np.array(out)
 
 
@@ -41,7 +41,7 @@ def crit(c):
     n_, e, rho, k = c; lo, hi, dead = 1.5, 9.0, None
     for _ in range(6):
         m = np.sqrt(lo * hi); o = track(e, m, rho, **k)
-        if o[-1, 1] < 0.5:
+        if o[-1, 1] < 1.0:
             lo, dead = m, o
         else:
             hi = m
@@ -64,8 +64,8 @@ if __name__ == '__main__':
     fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.7)); COL = ('#fdae6b', '#f16913', '#d94801', '#a63603', '#4a1486')
     for x, o, c in zip(XS, T, COL):
         ax[0].plot(o[:, 0], o[:, 1], lw=1.2, color=c)
-        tx, ty = {3.5: (27, 1.5), 4.5: (41, 5), 5.5: (62, 29), 6.5: (57, 65), 8.0: (38, 66)}[x]; ax[0].text(tx, ty, f'{x:g}$a$', fontsize=7, color='#a35a00' if x == 3.5 else c, ha='center')
-    ax[0].set_xlim(12, 80); ax[0].set_ylim(0, 90); ax[0].set_xlabel(r'$\varepsilon_0t$'); ax[0].set_ylabel(r'area of a foreign grain / $\xi^2$'); ax[0].set_title('amplitude equations', fontsize=8, loc='left')
+        tx, ty = {3.5: (27, 3), 4.5: (41, 10), 5.5: (62, 58), 6.5: (57, 130), 8.0: (38, 132)}[x]; ax[0].text(tx, ty, f'{x:g}$a$', fontsize=7, color='#a35a00' if x == 3.5 else c, ha='center')
+    ax[0].set_xlim(12, 80); ax[0].set_ylim(0, 180); ax[0].set_xlabel(r'$\varepsilon_0t$'); ax[0].set_ylabel(r'area of a foreign grain / $\xi^2$'); ax[0].set_title('amplitude equations', fontsize=8, loc='left')
     tr = np.genfromtxt(DATA / 'transient_grains.csv', delimiter=',', skip_header=1)
     for g, c, mk in ((0.5, '#2171b5', 'o'), (1.0, '#7f2704', 's')):
         m = tr[:, 0] == g; ax[1].plot(tr[m, 1], tr[m, 3] / 48, '--' + mk, ms=4, lw=1, color=c, mfc='w', label=rf'other grains at some time, $g_2={g:g}$'); ax[1].plot(tr[m, 1], 1 - tr[m, 5] / 48, '-' + mk, ms=4, lw=1, color=c, label=rf'at the end, $g_2={g:g}$')

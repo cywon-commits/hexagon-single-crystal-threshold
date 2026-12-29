@@ -17,7 +17,8 @@ and note-section numbers are unchanged, so they have gaps.
 - **Threshold radius.** As $g_2^2/k^4\to0$ the threshold obeys the scaling law of the amplitude equations, $R_{1/2}\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$, with
   $F(0.2)\approx4.5a$ and $F(0.4)\approx3.7a$. Waves off the critical ring, which enter through $\kappa=g_2^2/k^4$, lower it: to about half at $g_2=1$, where
   $R_{1/2}\approx1.8\,k\xi^2$ is a useful empirical formula. Grains of other orientation form in every disc; in small ones they shrink by
-  curvature before the edge of the pattern carries them to the rim. Two lattices in the $k$-free amplitude equations give 4.7-5.2 a for the threshold without a fit.
+  curvature before the edge of the pattern carries them to the rim. For $\kappa\le1$ the threshold follows $R_{1/2}\simeq3.05\,a\sqrt{|\sigma|}/\varepsilon_0$ within about 8 %
+  ($\sigma$: growth rate of a foreign wave on the perfect lattice; empirical, not derived). Two lattices in the $k$-free amplitude equations give 4.7-5.2 a for the threshold without a fit.
 - **Threshold speed of a ramp**: 0.120, 0.150, 0.156 for $\mu=10^{-3}$, $3\times10^{-4}$, $10^{-4}$, nearly independent of the ramp rate.
 - **For an experiment**: a surround at 1/10 of the central $\varepsilon$ is nearly harmless at any width tested, 1/4 costs a third of the single
   crystals, 1/2 all of them ($\varepsilon_0=0.2$, $g_2=1$).
@@ -26,7 +27,7 @@ and note-section numbers are unchanged, so they have gaps.
 on the critical ring did not grow. It is fixed. Results 46, 48, 49 and 51 were recomputed (see 53-54). The 512² data of results 19-34 and part of 42 were not
 (a check of 19 at $g_2=1$ gives the same defect fractions). 256² data were not affected.
 
-The derivations are in [`notes/threshold.md`](notes/threshold.md) (Korean), the paper plan in [`paper/plan.md`](paper/plan.md) (Korean).
+The manuscript is [`paper/main.pdf`](paper/main.pdf). The derivations are in [`notes/threshold.md`](notes/threshold.md) (Korean), the paper plan in [`paper/plan.md`](paper/plan.md) (Korean).
 
 ## All results in order
 
@@ -132,7 +133,11 @@ The $\mu$ independence of the threshold speed was found in 34, withdrawn in 42 a
 58. **Mechanism: transient grains.** In the $k$-free amplitude equations of two lattices, foreign grains always form. Below $R\approx17\xi$ (4.7 a at $\varepsilon_0/g_2^2=0.2$; 4.8 at 0.4, 5.2 at 0.1)
     they shrink and vanish, above it they reach the rim. The threshold hardly depends on the initial amplitude or the strength ratio; its weak
     $\varepsilon_0/g_2^2$ dependence misses the measured $F(0.4)$ by 30 %. Full equation, $g_2=0.5$, 2.6 a: all 48 runs are polycrystals for a while, 47 end as single crystals.
-    Rounding noise is excluded (double precision gives the same counts).
+    Rounding noise is excluded (double precision gives the same counts). *(2026-12-30: areas per grain were too small by a factor 2 and are corrected; thresholds unchanged.)*
+59. **Damping of a foreign wave orders the thresholds.** Off-ring waves weaken the damping $|\sigma|$ of a wave at 30° on the perfect lattice (closed form to third order, exact by linearisation).
+    Nine thresholds with $\kappa\le1$ follow $R_{1/2}=C a\sqrt{|\sigma|}/\varepsilon_0$, $C=3.05$, with 8 % scatter (28 % for $\propto\xi$); seven conditions of the separate map (script 44) give 0.86-1.25, mean 0.99.
+    It fails for $\kappa>1$ (0.57-0.84). It gives the $\varepsilon_0/g_2^2$ dependence of $F$ and a ramp threshold speed that hardly depends on $\mu$, but twice too large.
+60. **Box check.** Boxes 1.5-2 times wider change 2 of 240 verdicts.
 
 ## Layout
 
@@ -168,6 +173,12 @@ scripts/59_one_parameter_theory.py run | (none: data/one_parameter_theory.csv, f
 scripts/60_second_e_and_checks.py  run A|B|C|D | (none: data/second_e.csv, fig51)  other eps0/g2^2, small g2, checks of the method; ~3 h; needs gcc and pyfftw
 scripts/61_transient_grains.py      run | (none: data/transient_grains.csv; needs 60)  order against time in the full equation; ~10 min
 scripts/62_two_orientations.py      [--rerun]  (data/two_orientations.csv, data/foreign_area_tracks.csv, fig52; needs 61)  two lattices, amplitude equations; ~4 min
+scripts/63_foreign_wave.py          data/foreign_wave.csv (coupling and damping of a foreign wave; seconds)
+scripts/64_reanalysis.py            data/criterion.csv, extrapolation.csv (needs 60's cache; ~3 min)
+scripts/65_snapshots.py             [seed]  cache/snapshots.npz for Fig. 1 of the paper (seed 27; ~30 s)
+scripts/66_boundary_length.py       data/boundary_length.csv (needs 63, 64)
+scripts/67_box_check.py             data/box_check.csv (~1.5 h)
+paper/main.tex, refs.bib, main.pdf  manuscript (REVTeX 4.2); paper/figures/make_figures.py [1 ... 7] draws its figures; paper/check_numbers.py compares its tables with data/
 src/c/sh_etd.c                     time stepper of script 60 (compiled on first use)
 figures/   committed figures      data/   small result tables (CSV)      cache/   regenerable intermediates (git-ignored)
 ```

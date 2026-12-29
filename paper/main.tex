@@ -1,0 +1,730 @@
+\documentclass[reprint,aps,pre,superscriptaddress,longbibliography,floatfix,
+               amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\Rh}{R_{1/2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ej}{\varepsilon_{\rm j}}
+\newcommand{\vh}{v_{1/2}}
+
+\begin{document}
+
+\title{Size limit of single-crystal hexagonal patterns set by the shrinkage of foreign grains}
+
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\date{\today}
+
+\begin{abstract}
+A hexagonal pattern that grows from a single nucleus has only one lattice to inherit, yet it often ends as a polycrystal.
+What decides between the two outcomes has remained open.
+We study the question in the Swift-Hohenberg equation with a quadratic nonlinearity, in a disc whose center is supercritical and whose rim is at onset, by means of simulations started from ensembles of weak isotropic spots and of amplitude equations.
+The outcome is decided after nucleation, by the radius of the disc.
+Grains of other orientations appear around the nucleus in all but the smallest discs.
+In a small disc they shrink and vanish before the edge of the pattern reaches the rim; in a large disc they reach the rim and survive.
+For weak nonlinearity the threshold radius is 13 to 16 correlation lengths.
+For stronger nonlinearity, waves off the critical ring weaken the damping that the lattice imposes on a foreign wave, and the threshold falls as the square root of this damping, with one fitted constant.
+The same rule accounts for a second observation: the largest speed at which a moving onset still leaves a single crystal hardly depends on the ramp rate, whereas the Kibble-Zurek estimate predicts a power law.
+The results suggest that large single crystals can be grown by keeping the surroundings of a small core only weakly supercritical.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Patterns that form spontaneously in an isotropic medium must choose an orientation, and distant regions choose independently.
+The result is a patchwork of domains separated by defects~\cite{cross1993}.
+Growing the pattern outward from one place is the obvious way to avoid the patchwork, and spatial growth is known to select patterns and to suppress defects in many settings~\cite{goh2023}.
+Whether growth from a single place is sufficient for a single crystal, and up to what size, is the subject of this paper.
+
+Hexagonal patterns make this question sharp.
+They appear in convection~\cite{bodenschatz1991}, in chemical reactions~\cite{ouyang1991}, and on the surface of a magnetic fluid in a normal field, the Rosensweig instability~\cite{cowley1967,gailitis1977}.
+Their bifurcation is subcritical, so a patch of hexagons can nucleate and spread into the flat state.
+All orientations of the lattice have the same energy.
+A grain with another orientation therefore costs only its boundary, and no bulk force removes it.
+
+Much is known about each half of the problem.
+Hexagon patches and fronts, including their speeds and the lattice spacing that they select, have been computed in detail for the Swift-Hohenberg equation~\cite{doelman2003,lloyd2008,lloyd2021,bramburger2026}.
+These studies start from one lattice orientation.
+Grain boundaries and grain growth have been studied with the same class of equations, known in materials science as phase-field crystal models~\cite{elder2002,elder2004,goldenfeld2005,wu2012,adland2013,backofen2014,salvalaglio2022}.
+These studies start from many grains.
+How a pattern that starts from one nucleus acquires a second orientation, and when it loses it again, lies between the two.
+For patterns grown behind a moving boundary, a recent review names the hexagonal lattice as an open next step beyond stripes~\cite{goh2023}.
+In phase-field models of solidification, polycrystals grow from one nucleus because new grains form at the growth front~\cite{granasy2004}; here we ask what happens to such grains afterwards.
+
+A related question is how slowly the onset must sweep through a system to leave few defects.
+The Kibble-Zurek argument compares the ramp with the relaxation time~\cite{kibble1976,zurek1985,delcampo2014}.
+For an onset that moves through space it predicts a threshold speed, the ratio of the correlation length to the relaxation time at freeze-out, below which defects are suppressed~\cite{kibble1997,dziarmaga1999}.
+Uniform ramps of pattern-forming systems have been compared with this argument in experiments~\cite{ducci1999,casado2001} and simulations~\cite{galla2003,stoop2018}.
+Whether the threshold speed has the same origin in a hexagonal pattern is not known.
+
+In this paper we show that a grown hexagonal pattern becomes a single crystal by losing its foreign grains, not by never having them.
+Around the nucleus, waves of all directions spread, and grains with other orientations form between the arms of the first lattice.
+They shrink while the edge of the pattern advances.
+The race between the two sets a threshold radius of the supercritical region, proportional to the correlation length when the nonlinearity is weak.
+Beyond this limit one dimensionless parameter $\kappa$ measures the waves off the critical ring.
+These waves weaken the damping of a foreign wave on the lattice, and we find that the threshold follows the square root of this damping over the range $\kappa\le1$.
+The rule turns the static threshold into a prediction for a moving onset, and it differs from the Kibble-Zurek estimate in its dependence on the ramp rate.
+
+Section~\ref{sec:model} defines the model and its scaling, and Sec.~\ref{sec:methods} the simulations.
+Section~\ref{sec:results} presents the threshold and its mechanism, and Sec.~\ref{sec:conseq} two consequences for growing large crystals.
+Sections~\ref{sec:discussion} and~\ref{sec:conclusion} discuss and summarize the results.
+
+\section{Model and scaling}\label{sec:model}
+
+\subsection{Equation, disc, and symmetry}
+
+We use the Swift-Hohenberg equation with a quadratic term~\cite{swift1977,hilali1995},
+\begin{equation}
+\partial_t u=\eps(r)\,u-(k^2+\nabla^2)^2u+g_2u^2-u^3 ,
+\label{eq:sh}
+\end{equation}
+for a real field $u(\bm r,t)$ in the plane.
+Lengths are measured in units of $1/k$, so that $k=1$; we write $k$ only where it helps to see the origin of a term.
+The lattice constant of the hexagonal pattern is $a=4\pi/\sqrt3\,k$.
+The control parameter is positive inside a disc of radius $R$ and falls linearly from its center,
+\begin{equation}
+\eps(r)=\eps_0\,(1-r/R),
+\label{eq:disc}
+\end{equation}
+down to a floor of $-0.2g_2^2$ [Fig.~\ref{fig:two}(a)].
+The disc stands for any region that has been brought above onset around the place of nucleation, such as the neighborhood of a field maximum.
+It also represents a snapshot of an onset that moves outward, which we treat in Sec.~\ref{sec:conseq}.
+
+Two symmetries organize the problem.
+The equation and the disc are isotropic, so nothing in them prefers an orientation, and a hexagonal lattice breaks the rotation symmetry down to sixfold.
+For a fixed $\eps(r)$ the dynamics is a gradient flow of the energy
+\begin{equation}
+E=\int\!d^2r\left[\tfrac12\big((1+\nabla^2)u\big)^2-\tfrac{\eps}{2}u^2-\tfrac{g_2}{3}u^3+\tfrac14u^4\right].
+\label{eq:energy}
+\end{equation}
+Two grains of different orientation thus have the same energy density at the same $\eps$.
+The boundary between them has no reason to move other than its own shape and its ends at the edge of the pattern.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig1_two_discs.pdf}
+\caption{The same spot ends as a single crystal in a small disc and as a polycrystal in a large one.
+(a)~Control parameter in the disc; the dotted line marks the edge of the region where hexagons exist.
+(b)~$R\sqrt{\eps_0}/a=2.6$ and (c)~$R\sqrt{\eps_0}/a=4.6$, at the times given on top.
+Brightness shows the field $u$, color the local orientation of the lattice relative to the final lattice in (b), and white the flat state.
+Dashed circles: $r=R$.
+The two rows have different scales (bars: $10a$).
+$\eps_0/g_2^2=0.2$, $g_2=0.5$.}
+\label{fig:two}
+\end{figure*}
+
+\subsection{Amplitude equations}
+
+Close to onset the field of one lattice is $u=\sum_{j=1}^3A_je^{i\bm k_j\cdot\bm r}+{\rm c.c.}$ with $|\bm k_j|=1$ and $\sum_j\bm k_j=0$, and the envelopes obey
+\begin{equation}
+\partial_tA_1=\eps A_1+4(\bm k_1\!\cdot\!\nabla)^2A_1+2g_2\bar A_2\bar A_3-3(2S-|A_1|^2)A_1,
+\label{eq:amp}
+\end{equation}
+with $S=\sum_j|A_j|^2$ and cyclic permutations.
+The perfect lattice has the amplitude
+\begin{equation}
+A_0=\frac{g_2+\sqrt{g_2^2+15\eps}}{15},
+\label{eq:A0}
+\end{equation}
+and exists for $\eps>-g_2^2/15$.
+In the disc the pattern therefore extends beyond $R$, up to the radius $R(1+g_2^2/15\eps_0)$ in this approximation.
+The correlation length at the center is $\xi=2/\sqrt{\eps_0}$.
+
+\subsection{Scaling and the parameter \texorpdfstring{$\kappa$}{kappa}}
+
+Equation~\eqref{eq:amp} does not contain $k$.
+The substitution $A=g_2B$, $\bm r=\bm X/g_2$, $t=T/g_2^2$ removes $g_2$ as well, and only
+\begin{equation}
+e=\eps_0/g_2^2
+\end{equation}
+remains.
+Every length that follows from the amplitude equations then has the form
+\begin{equation}
+R\sqrt{\eps_0}=aF(e),
+\label{eq:F}
+\end{equation}
+that is, a multiple of $\xi$ that depends on $e$ alone, apart from a weak dependence on the initial state.
+
+The Swift-Hohenberg equation contains more waves than the critical ring $|\bm q|=1$.
+Quadratic and cubic terms generate waves with other $|\bm q|$, among them the harmonics of the lattice at $|\bm q|=0$, $\sqrt3$, and $2$.
+We split the scaled field into its part $U$ near the ring and its part $W$ away from it,
+\begin{equation}
+u=g_2\,(U+\kappa W),\qquad \kappa=g_2^2/k^4 .
+\label{eq:split}
+\end{equation}
+Appendix~\ref{app:kappa} shows that $W$ then enters the equation for $U$ only in the combination $\kappa W$.
+The parameter $\kappa$ measures the strength of the off-ring waves, and $\kappa\to0$ at fixed $e$ is the limit in which Eq.~\eqref{eq:F} must hold.
+Varying $g_2$ at fixed $e$ is the same as varying $\kappa$.
+
+\section{Simulations}\label{sec:methods}
+
+Every run starts from a weak spot at the center of the disc: Gaussian noise restricted to waves with $||\bm q|-1|<0.15$, multiplied by $10^{-6}g_2\exp(-r^2/18)$.
+The spot has no preferred direction beyond the accidents of its noise.
+No further noise is added, so the outcome is a deterministic function of the spot and the parameters.
+We use the same 48 spots for all parameters, which allows paired comparisons.
+The equation is integrated with a pseudospectral exponential scheme~\cite{coxmatthews2002}, with the FFTW library~\cite{frigo2005}, until $\eps_0t=44.5+3R\eps_0$, long after the pattern has filled the disc.
+
+A run is called a single crystal if one orientation prevails in the whole pattern.
+From the smoothed local phase $6\theta(\bm r)$ of the sixfold orientation we form the order $\Psi_6=|\langle e^{6i\theta}\rangle|$, averaged over the area where the local rms value of $u$ exceeds $0.15g_2$, and require $\Psi_6>0.95$.
+The half radius $\Rh$ is the radius at which half of the spots that can succeed do so, from a logistic fit to the single-crystal fraction with a ceiling.
+Intervals in square brackets or on error bars of $\Rh$ are 95\% bootstrap intervals over the spots; error bars on fractions are one standard error (Wilson).
+Appendix~\ref{app:numerics} gives the numerical details and the checks.
+The verdicts do not change when the time step is halved twice, when the arithmetic is changed from single to double precision, or when the box is widened by half, except for at most 2 of 48 runs.
+A second set of 48 spots changes the count in one condition by up to 8, so the choice of spots, not the discretization, limits the accuracy.
+
+To isolate the role of the off-ring waves we also solve two modified equations.
+In the \emph{ring-only} equation all waves with $||\bm q|-1|>w$ are suppressed; its thresholds do not depend on $w$ between 0.27 and 0.40.
+In the \emph{substituted} equation the ring is kept at a reference value $g_0$, while the linear decay of the waves outside it is multiplied by $g_0^2/\kappa$.
+If $\kappa$ is the only way in which these waves enter, the substituted equation must reproduce the threshold of the full equation at $g_2=\sqrt\kappa$, whatever $g_0$.
+
+Numerical codes and figure scripts were written, and the data analyzed, with the assistance of an AI system (Claude Opus 5.6, Anthropic) under the direction of the author; the checks of Appendix~\ref{app:numerics} were used to verify the output.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig2_after_nucleation.pdf}
+\caption{The radius of the disc matters after nucleation, not before.
+(a)~Single-crystal fraction when the radius of the disc is switched at the moment of nucleation, for two radii before (symbols) and two after (axis).
+(b)~Fraction when the field outside a given radius is erased at the moment of nucleation, for three disc radii.
+$\eps_0=0.2$, $g_2=1$; 48 spots per point.}
+\label{fig:after}
+\end{figure}
+
+\section{Threshold radius and its mechanism}\label{sec:results}
+
+\subsection{The outcome is decided after nucleation}\label{sec:after}
+
+Figure~\ref{fig:two} shows the phenomenon.
+The spot in the two rows is identical, and so is the pattern when it first becomes visible.
+In the small disc the outer parts of the pattern are at first misaligned with the center, but the center wins and one lattice remains.
+In the large disc the misaligned parts become grains that never disappear.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig3_transient_grains.pdf}
+\caption{Foreign grains form in small discs too, and shrink there.
+(a)~Amplitude equations for two lattices rotated by $30^\circ$: area of one foreign grain against time, for the values of $R\sqrt{\eps_0}/a$ given at the curves (dashed: the grain vanishes).
+$\eps_0/g_2^2=0.2$, strength ratio of the two lattices 0.9.
+(b)~Swift-Hohenberg equation: fraction of the 48 runs that are polycrystals at some time after the pattern has reached $R/2$ (open symbols) and at the end (filled symbols), for $\eps_0/g_2^2=0.2$.}
+\label{fig:grains}
+\end{figure}
+
+To locate the moment of decision we changed the radius of the disc when the maximum of $u$ first reaches $0.3g_2$, which we call nucleation.
+Only the radius after nucleation matters [Fig.~\ref{fig:after}(a)].
+Discs that end with $R=4a$ give single crystals in about three quarters of the runs, whatever their radius before, and discs that end with $R=8a$ give none.
+Of the 48 spots that nucleate at $R=4a$, 36 succeed only if the disc stays small, and none succeeds only if it is enlarged.
+
+The faint waves that have spread ahead of the nucleus are not the cause either.
+Erasing the field outside $3.5a$ at nucleation leaves the counts unchanged, and erasing it outside $2.5a$ changes them little [Fig.~\ref{fig:after}(b)].
+What the large disc makes visible is already contained in the innermost few lattice constants.
+
+It is not a small asymmetry of the nucleus.
+We planted hexagonal nuclei with controlled defects (Appendix~\ref{app:nuclei}).
+Reducing two of the three waves by half, or turning one of them by $20^\circ$, gives the same outcomes as a perfect nucleus.
+Conversely, a perfect hexagonal nucleus with a Gaussian radius of only $2/k$ fails in every disc of radius $8a$.
+Such a narrow nucleus necessarily contains waves of many directions.
+These waves, and not flaws in the lattice, are the source of the other orientations.
+
+\subsection{Foreign grains form and then shrink}\label{sec:mech}
+
+The smallest theory that contains two orientations is a pair of lattices $A_j$ and $B_j$ rotated by an angle $\delta$ against each other.
+In the limit $\kappa\to0$ the coefficient that couples two waves is the same for all angles, and
+\begin{equation}
+\begin{split}
+\partial_tA_1={}&\eps A_1+4(\bm k_1\!\cdot\!\nabla)^2A_1+2g_2\bar A_2\bar A_3\\
+&-3(2S-|A_1|^2)A_1,\qquad S=\sum_j|A_j|^2+|B_j|^2,
+\end{split}
+\label{eq:two}
+\end{equation}
+with the same equation for $B_j$.
+We solved these equations in the disc, starting both lattices from the same point with a strength ratio $\rho=B/A\le1$.
+No parameter is fitted.
+
+The foreign lattice $B$ appears in every disc [Fig.~\ref{fig:grains}(a)].
+The reason is geometric.
+A wave packet of the lattice $A$ spreads fastest along its own wave vector, so between two neighboring arms of $A$ the first wave to arrive belongs to $B$.
+Six foreign grains form there.
+Their fate depends on the disc.
+In small discs each grain grows to between 10 and 30 $\xi^2$, shrinks, and vanishes.
+In large discs it pauses, or does not pause at all, and grows with the edge of the pattern.
+The two behaviors are separated by a sharp threshold, $\Rh=4.7a/\sqrt{\eps_0}\approx17\xi$ for $e=0.2$.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig4_scaling_limit.pdf}
+\caption{The threshold radius approaches a multiple of the correlation length as $\kappa\to0$ and is lowered by the off-ring waves.
+Half radius against $\kappa$ for (a)~$\eps_0/g_2^2=0.1$, (b)~0.2, and (c)~0.4.
+Circles: Eq.~\eqref{eq:sh} with $g_2=\sqrt\kappa$.
+Squares: ring-only equation with $g_2=\sqrt\kappa$.
+Diamonds: substituted equation, for different reference values $g_0$ (shifted horizontally by up to 0.1 for clarity).
+Stars: two-lattice amplitude equations, Table~\ref{tab:two}.
+Lines: linear fits in $\kappa$ for $\kappa\le1$.
+Error bars: 95\% bootstrap intervals.}
+\label{fig:scaling}
+\end{figure*}
+
+The threshold is a property of the equations and not of the starting state (Table~\ref{tab:two}).
+Changing the initial amplitude by seven orders of magnitude moves it by at most 6\%.
+Halving $\delta$, or weakening $B$ by a third, raises it by a quarter or less.
+Only the shape of the disc has a larger effect: a flatter center with a steeper rim lowers it.
+
+\begin{table}[b]
+\caption{Threshold of the two-lattice amplitude equations: disc radius above which the foreign grains survive.
+The first row is the reference; the others change one entry.
+The bisection interval is 3\% wide.
+$\rho$ is the initial strength ratio, $\delta$ the angle between the lattices, and $s=r/R$.
+Residual ring curvature $g_2=0.35$ except where noted.}
+\label{tab:two}
+\begin{ruledtabular}
+\begin{tabular}{l D{.}{.}{1.2} D{.}{.}{2.1}}
+Case & \multicolumn{1}{c}{$R\sqrt{\eps_0}/a$} & \multicolumn{1}{c}{$R/\xi$}\\
+\hline
+$e=0.2$, $\rho=0.9$, $\delta=30^\circ$ & 4.66 & 16.9\\
+$e=0.1$ & 5.21 & 18.9\\
+$e=0.4$ & 4.79 & 17.4\\
+$\rho=0.6$ & 5.21 & 18.9\\
+$\delta=16^\circ$ & 5.83 & 21.2\\
+$g_2=0.2$ & 4.93 & 17.9\\
+$\eps\propto1-s^2$ & 3.62 & 13.1\\
+$\eps\propto1-s^4$ & 3.24 & 11.8\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The scaling of the threshold follows from a comparison of two times.
+Since the two lattices have equal energies, a foreign grain changes its area only through the curvature of its boundary and through the advance of the pattern edge.
+With the direction-averaged diffusion coefficient $\bar D=2$ of Eq.~\eqref{eq:amp}, a boundary moves inward at $\bar D$ times its curvature, and the area falls at a constant rate~\cite{mullins1956,camerin2025},
+\begin{equation}
+\frac{d\mathcal A}{dt}=-c\,\eps_0\xi^2,\qquad c=\frac{\bar D\Delta\varphi}{4},
+\label{eq:shrink}
+\end{equation}
+where $\Delta\varphi$ is the angle by which the boundary turns; $c=\pi/2$ for a grain that is bounded by the pattern edge and turns by $\pi$.
+A grain of area $\alpha R^2$ thus needs a time proportional to $(R/\xi)^2$ to vanish.
+The edge of the pattern reaches the rim after a time $\eps_0t=\beta R/\xi$.
+The grain is lost if it vanishes first, so the threshold is a fixed number of correlation lengths,
+\begin{equation}
+\Rh/\xi\simeq\beta c/\alpha .
+\label{eq:race}
+\end{equation}
+In the solutions the shrinkage from the largest area takes $\eps_0t=0.045(R/\xi)^2$ and $0.041(R/\xi)^2$ in the two small discs of Fig.~\ref{fig:grains}(a), which supports the quadratic law.
+The measured values $\alpha\approx0.09$, $\beta\approx1.4$--1.9, and a mean rate $c\approx2$, not far from $\pi/2$, give 30 to 40 correlation lengths.
+The argument thus explains the proportionality to $\xi$ and the order of magnitude, but it overestimates the number 17 by a factor of about two.
+
+\begin{table*}[t]
+\caption{Thresholds $\Rh\sqrt{\eps_0}/a$ with 95\% bootstrap intervals in square brackets, and the damping $|\sigma|$ of a foreign wave on the perfect lattice.
+The last column is the measured threshold of the full equation divided by the rule of Eq.~\eqref{eq:rule} with $C=3.05$, a constant fitted to the rows with $\kappa\le1$.
+Rows $\kappa\to0$: linear extrapolation in $\kappa$ from $\kappa\le1$, and $|\sigma|$ from Eq.~\eqref{eq:sigma}.
+A dash means not computed.}
+\label{tab:half}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$e=\eps_0/g_2^2$ & $\kappa=g_2^2$ & Full equation & Ring only & $|\sigma|/g_2^2$ & Full/rule\\
+\hline
+0.1 & 0.49 & 4.83 [4.64, 5.01] & --- & 0.249 & 1.00\\
+    & 1    & 3.62 [3.43, 3.90] & 4.45 [4.29, 4.73] & 0.155 & 0.95\\
+    & 1.96 & 1.63 [1.47, 1.78] & 3.62 [3.46, 3.97] & 0.089 & 0.57\\
+\hline
+0.2 & $\to0$ & 4.59 [4.43, 4.73] & 4.44 [4.31, 4.57] & 0.520 & 0.93\\
+    & 0.12 & 4.41 [4.25, 4.59] & 4.40 [4.27, 4.52] & 0.439 & 0.98\\
+    & 0.25 & 3.97 [3.82, 4.09] & 4.12 [3.98, 4.27] & 0.362 & 0.97\\
+    & 0.49 & 3.35 [3.23, 3.51] & 3.88 [3.73, 4.03] & 0.260 & 0.96\\
+    & 1    & 2.36 [2.17, 2.50] & 3.45 [3.23, 3.64] & 0.157 & 0.88\\
+    & 1.96 & 1.69 [1.61, 1.75] & --- & 0.087 & 0.84\\
+\hline
+0.4 & $\to0$ & 3.59 [3.43, 3.83] & 3.73 [3.40, 3.99] & 0.663 & 0.91\\
+    & 0.25 & 3.21 [3.10, 3.30] & 3.48 [3.28, 3.68] & 0.400 & 1.05\\
+    & 0.49 & 2.86 [2.66, 3.15] & 3.55 [3.11, 3.80] & 0.271 & 1.14\\
+    & 1    & 2.07 [1.71, 2.24] & 3.05 [2.73, 3.47] & 0.157 & 1.09\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The full equation shows the same sequence of events [Fig.~\ref{fig:grains}(b)].
+For $\kappa=0.25$ and $R\sqrt{\eps_0}/a=2.6$ all 48 runs are polycrystals at some time, with a median lowest order of 0.70, and 47 of them end as single crystals.
+At the larger radius 4.0 every run is again a polycrystal at some time, and half of them recover.
+In the smallest discs part of the runs never contain a foreign grain of measurable size.
+A single crystal is thus usually the result of healing.
+At $\kappa=1$ healing is weaker: only about half of the transient polycrystals recover, even in discs with $R\sqrt{\eps_0}/a\approx2$.
+
+\subsection{Scaling law for weak nonlinearity}\label{sec:scaling}
+
+Equation~\eqref{eq:F} predicts that $\Rh\sqrt{\eps_0}$ depends only on $e$ when $\kappa$ is small.
+Figure~\ref{fig:scaling} confirms the approach to this limit.
+At $e=0.2$ the full and the ring-only equation differ by a third at $\kappa=1$ and agree within 1\% at $\kappa=0.12$ (Table~\ref{tab:half}).
+Linear extrapolation in $\kappa$ gives the same limit for both equations,
+\begin{equation}
+F(0.2)\approx4.5,\qquad F(0.4)\approx3.7 ,
+\label{eq:Fval}
+\end{equation}
+which corresponds to $\Rh\approx16\xi$ and $13\xi$; the two estimates differ by 4\% (Table~\ref{tab:half}).
+For $e=0.1$ our smallest value is $\kappa=0.49$, too far from the limit to extrapolate.
+
+The two-lattice equations reproduce $F(0.2)$ within 5\% without a fitted parameter.
+At $e=0.4$ they are 30\% too high.
+Their threshold hardly depends on $e$, whereas $F$ falls with $e$, roughly as $e^{-0.3}$.
+With only two orientations the model lacks this dependence; the next subsection offers a reading of it.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig5_foreign_wave.pdf}
+\caption{The damping of a foreign wave orders the thresholds.
+(a)~Damping rate of a weak wave at $30^\circ$ to a perfect lattice.
+Symbols: linearized Swift-Hohenberg equation (exact up to truncation; lines guide the eye).
+Dotted lines: third-order form, Eq.~\eqref{eq:sigma}.
+(b)~Threshold of the full equation against $\xi/\ell$, with $\ell=2/\sqrt{|\sigma|}$.
+Colored symbols: Table~\ref{tab:half}.
+Gray diamonds: separate runs with 16 spots at other values of $\eps_0$ and $g_2$, not used in the fit.
+Line: Eq.~\eqref{eq:rule} with $C=3.05$ from the filled colored symbols.
+Open symbols: $\kappa>1$, not described by the rule.
+Error bars: 95\% bootstrap intervals.}
+\label{fig:foreign}
+\end{figure}
+
+\subsection{Off-ring waves weaken the grip of the lattice}\label{sec:kappa}
+
+At $\kappa=1$ the threshold of the full equation is little more than half of its limit.
+The substituted equation shows that $\kappa$ is responsible.
+It follows the decrease of the threshold at all three values of $e$ without a fitted parameter (diamonds in Fig.~\ref{fig:scaling}).
+The ratio of its threshold to that of the full equation lies between 0.74 and 1.11 in all 15 comparisons, on the low side in most of them.
+No single group of off-ring waves is responsible; the harmonics of the lattice contribute most (Appendix~\ref{app:checks}).
+
+The effect of $\kappa$ has a simple origin.
+A wave off the ring that is generated by two waves feeds back on them and changes their coupling.
+To third order in the amplitudes, a wave at angle $\theta$ to a wave of amplitude $A$ has its growth rate changed by $\Gamma(\theta)|A|^2$, with
+\begin{equation}
+\Gamma(\theta)=-6+4\kappa\left[1+\frac{2(1+4\cos^2\theta)}{(1-4\cos^2\theta)^2}\right]
+\label{eq:gamma}
+\end{equation}
+(Appendix~\ref{app:kappa}).
+The first term is the bare competition, equal for all angles.
+The second is positive for all angles: off-ring waves always reduce the competition.
+For a lattice rotated by $30^\circ$ the angles to the three waves of the first lattice are $30^\circ$, $30^\circ$, and $90^\circ$, and all three couplings equal $-6+12\kappa$.
+A single weak foreign wave on the perfect lattice then grows at the rate
+\begin{equation}
+\frac{\sigma}{g_2^2}=e-(18-36\kappa)\hat A^2,\quad
+e+2\hat A-\left(15-\tfrac{128}{9}\kappa\right)\hat A^2=0,
+\label{eq:sigma}
+\end{equation}
+where $\hat A$ is the lattice amplitude in units of $g_2$.
+The rate is negative, so the lattice resists foreign waves, but the resistance falls with $\kappa$.
+
+For larger $\kappa$ the third-order form is not sufficient, but the rate can be computed directly.
+We solved Eq.~\eqref{eq:sh} for the perfect lattice and diagonalized its linearization for a wave at $30^\circ$.
+Figure~\ref{fig:foreign}(a) shows the result.
+The damping at $\kappa=1$ is about a third of its value at $\kappa\to0$, and above $\kappa\approx0.5$ it hardly depends on $e$.
+
+The damping defines a length, $\ell=2/\sqrt{|\sigma|}$, over which a foreign wave dies out inside the lattice.
+It sets the width of a grain boundary.
+We find that the thresholds follow
+\begin{equation}
+\Rh\simeq C\,a\,\frac{\sqrt{|\sigma|}}{\eps_0}\approx11\,\frac{\xi^2}{\ell},\qquad C=3.05,
+\label{eq:rule}
+\end{equation}
+for $\kappa\le1$ [Fig.~\ref{fig:foreign}(b)].
+The nine thresholds with $\kappa\le1$ scatter about this rule by 8\%.
+The proportionality to $\xi$ alone leaves a scatter of 28\%, and proportionality to $\xi^2$ one of 19\%.
+A free exponent of $|\sigma|/\eps_0$ comes out as $0.45\pm0.04$, close to the value $1/2$ of the rule.
+
+The rule was found from the data and is not derived, so an independent test matters.
+A separate set of runs, with 16 of the spots and mostly other values of $\eps_0$ and $g_2$, provides one.
+For its seven combinations with $\kappa\le1$ the ratio of the measured threshold to Eq.~\eqref{eq:rule}, with $C$ unchanged, has the mean 0.99 and lies between 0.86 and 1.25.
+For $\kappa>1$ the measured thresholds fall below the rule by up to 43\%.
+There even the smallest discs often fail, and the half radius loses its meaning (Appendix~\ref{app:numerics}).
+
+Equation~\eqref{eq:rule} also contains the limit of weak nonlinearity.
+With Eq.~\eqref{eq:sigma} at $\kappa=0$ it becomes
+\begin{equation}
+F(e)\simeq C\left(\frac{18\hat A_0^2}{e}-1\right)^{1/2},\quad \hat A_0=\frac{1+\sqrt{1+15e}}{15},
+\label{eq:Frule}
+\end{equation}
+which gives 4.9 and 3.9 for $e=0.2$ and 0.4, 6\% to 9\% above Eq.~\eqref{eq:Fval}, with the correct dependence on $e$.
+
+A plausible reading combines the rule with the mechanism of Sec.~\ref{sec:mech}.
+A weakly damped foreign wave reaches far into the lattice, the boundary is wide and cheap, and the grain shrinks slowly.
+It then reaches the rim in a smaller disc.
+This picture agrees with the weaker healing at $\kappa=1$ in Fig.~\ref{fig:grains}(b), but we have not measured the energy and mobility of the boundaries as functions of $\kappa$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig6_routes.pdf}
+\caption{Two ways around the size limit.
+(a)~A small core with $\eps_0=0.2$, surrounded up to the radius $R$ by a medium whose $\eps$ is the fraction of $\eps_0$ given at the curves.
+Dashed line: core without surroundings.
+$g_2=1$, 48 spots per point.
+(b)~Moving onset: speed at which half of the runs are single crystals, against the ramp rate.
+Points: 20 runs at each of six speeds per ramp rate, with 95\% bootstrap intervals; $g_2=1$.
+Lines: dependence predicted by Eq.~\eqref{eq:vc} (solid) and by the inhomogeneous Kibble-Zurek argument (dashed), each scaled to the geometric mean of the points.}
+\label{fig:routes}
+\end{figure}
+
+\section{Consequences for growing large crystals}\label{sec:conseq}
+
+\subsection{A weakly supercritical surrounding}
+
+If the foreign grains survive because the pattern spreads faster than they shrink, slowing the spread should help.
+We placed a small core, $0.9a/\sqrt{\eps_0}$ in radius, in a wider medium with a smaller positive $\eps$ [Fig.~\ref{fig:routes}(a)].
+The core alone gives a single crystal in 44 of 48 runs.
+With surroundings at $\eps_0/10$ this number falls to between 35 and 40, with no trend up to the largest radius studied, although the pattern then covers an area 18 times that of the core.
+With surroundings at $\eps_0/4$ it falls further, to 28 in the widest medium.
+At $\eps_0/2$ the success decays with the radius and vanishes.
+A single crystal much larger than the threshold radius is thus possible if only a small region is driven far above onset.
+
+\subsection{A moving onset}
+
+An onset that moves outward at speed $v$ while $\eps$ rises at the rate $\mu$ everywhere corresponds to
+\begin{equation}
+\eps(r,t)=\mu\,(t-r/v),
+\end{equation}
+limited between a floor and a ceiling (Appendix~\ref{app:numerics}).
+The supercritical region is a disc of the form of Eq.~\eqref{eq:disc} whose radius and depth grow together.
+Weak noise is present at all times.
+The pattern becomes visible when $\eps$ at the center has reached a value $\ej$, and the disc then has the radius $R=v\ej/\mu$.
+Setting this radius equal to $\Rh$ of Eq.~\eqref{eq:rule} at $\eps_0=\ej$ gives the speed
+\begin{equation}
+\vh\simeq C\,a\,\sqrt{|\sigma(\ej)|}\;\frac{\mu}{\ej^{\,2}} .
+\label{eq:vc}
+\end{equation}
+
+The dependence on $\mu$ follows from two facts.
+The delay of a pattern behind a slow ramp obeys $\ej\propto\mu^{1/2}$ up to a logarithm of the noise strength~\cite{galla2003}, so $\mu/\ej^2$ depends on $\mu$ only logarithmically.
+And at $g_2=1$ the damping $|\sigma|$ varies by less than 3\% between $\eps=0.05$ and 0.3.
+The threshold speed should therefore be nearly independent of the ramp rate.
+More generally, if $\Rh\propto\eps_0^{-p}$, then $\vh\propto\mu^{(1-p)/2}$.
+The inhomogeneous Kibble-Zurek argument~\cite{kibble1997,dziarmaga1999} takes the correlation length as the only length, $p=1/2$, and gives $\vh\propto\mu^{1/4}$.
+The two predictions differ because the relevant length is $\xi^2/\ell$ and not $\xi$.
+
+Figure~\ref{fig:routes}(b) shows the measured speeds.
+They are 0.120, 0.150, and 0.156 for $\mu=10^{-3}$, $3\times10^{-4}$, and $10^{-4}$, with intervals of about $\pm25\%$.
+A decrease by the factor 0.56 per decade, required by $\mu^{1/4}$, is not seen; the speed tends to rise as the ramp becomes slower, as Eq.~\eqref{eq:vc} predicts.
+A logistic fit to all 360 runs prefers $v$ over $v/\mu^{1/4}$ as the control variable by 10 units of log-likelihood, and $v\ej^2/\mu$ over $v$ by another 3.
+The magnitude is less well described: Eq.~\eqref{eq:vc} gives speeds about twice the measured ones.
+Part of the difference is understood.
+The disc keeps growing after nucleation, while $\ej$ refers to the moment of nucleation.
+When we froze the disc at that moment, the constant in Eq.~\eqref{eq:vc} rose by a factor of 1.3 (Appendix~\ref{app:numerics}).
+The rest remains unexplained.
+
+\section{Discussion}\label{sec:discussion}
+
+The results combine into one picture.
+Growth from a point does not transmit one orientation, because the first waves leave the nucleus in all directions and the edge of the pattern runs ahead of the lattice.
+Orientation is unified afterwards, by the shrinkage of foreign grains.
+Shrinkage takes a time that grows with the area of a grain, while the edge needs a time that grows with the radius, so there is always a size beyond which the edge wins.
+The correlation length sets this size when the nonlinearity is weak, and the damping of foreign waves corrects it when the nonlinearity is stronger.
+
+This view differs from the usual account of defects in ramped systems in one respect.
+In the Kibble-Zurek argument the defect density is fixed when the order parameter falls out of equilibrium.
+Here most of the foreign grains present at that time are removed later, and the outcome depends on whether the geometry allows it.
+The distinction can be tested.
+Reducing the supercritical region immediately after nucleation should turn a would-be polycrystal into a single crystal [Fig.~\ref{fig:after}(a)], whereas reducing it before nucleation and enlarging it afterwards should not help.
+
+The Swift-Hohenberg equation represents the class of systems with a weakly subcritical hexagonal instability and a gradient dynamics.
+Its parameters can be read from observable quantities.
+The hexagons survive down to $\eps=-g_2^2/15$, so the width of the hysteresis measures $g_2$, and $\eps_0$ follows from the linear growth rate.
+Both $e$ and $\kappa$ are thus accessible once the linear dispersion is known.
+For magnetic fluids the hysteresis, the pattern amplitude, and localized patches have been measured and computed~\cite{friedrichs2001,gollwitzer2007,richter2005,lloyd2015}, and the growth can be slowed enough to be followed in time~\cite{lange2016}.
+A field with a smooth maximum realizes the disc.
+In such an experiment the present results serve as a design rule: keep the region above onset below about $11\xi^2/\ell$ in radius, or surround it with a field only slightly above onset.
+The transient grains of Fig.~\ref{fig:two}(b) would be the signature of the mechanism.
+Quantitative use requires the coefficients of the actual fluid, including effects that Eq.~\eqref{eq:sh} omits, such as the conserved volume and the dependence of the wave number on the field.
+
+The results rest on the following ranges.
+The scaling limit was reached directly only at $e=0.2$; at $e=0.4$ it is an extrapolation from $\kappa\ge0.25$, and at $e=0.1$ we do not claim it.
+The rule of Eq.~\eqref{eq:rule} was tested for $0.1\le e\le0.6$ and $\kappa\le1$, at one shape of the disc and one shape of the initial spot.
+Table~\ref{tab:two} indicates that the shape of the disc changes the constant by up to 30\%.
+The experiments of Sec.~\ref{sec:after} and the weak surroundings were done at $\eps_0=0.2$ and $g_2=1$ only, and the moving onset at $g_2=1$ only.
+All statements concern probabilities over spots.
+For a given spot the two-lattice equations do not predict the outcome.
+
+One assumption behind Eq.~\eqref{eq:shrink} deserves comment.
+In modulated phases the translation of a lattice dissipates energy in the bulk, which slows grain growth well below the rate set by the boundaries~\cite{adland2013}.
+The foreign grains here cover only a few tens of $\xi^2$ and end at the edge of the pattern, and in the two-lattice equations they shrink no more slowly than the rate $c=\pi/2$ of Eq.~\eqref{eq:shrink}.
+The boundary-limited estimate is thus adequate at this size.
+For large grains deep inside a pattern it is not expected to hold.
+
+The missing step is a theory of the grain boundary as a function of $\kappa$.
+Its energy and mobility should decide whether Eq.~\eqref{eq:rule} can be derived and why it fails above $\kappa=1$.
+
+\section{Conclusion}\label{sec:conclusion}
+
+A hexagonal pattern grown from one nucleus ends as a single crystal if its foreign grains shrink away before the edge of the pattern reaches the rim of the supercritical region.
+This condition sets a threshold radius.
+For weak nonlinearity the radius is a multiple of the correlation length, 13 to 16 in the range studied, and amplitude equations for two lattices reproduce it at $\eps_0/g_2^2=0.2$ without a fitted parameter.
+For stronger nonlinearity the waves off the critical ring lower it, in proportion to the square root of the damping of a foreign wave on the lattice.
+As a consequence the threshold speed of a moving onset is nearly independent of the ramp rate, unlike the Kibble-Zurek estimate.
+A core that is driven far above onset inside a weakly supercritical medium avoids the limit in our simulations.
+
+\begin{acknowledgments}
+This research was supported by the National Research Foundation (NRF) of Korea funded by the Korean Government (NRF-2023R1A2C1006050).
+An AI system (Claude Opus 5.6, Anthropic) assisted in writing the codes and in drafting the manuscript.
+The author takes full responsibility for the content.
+\end{acknowledgments}
+
+\section*{Data availability}
+The codes and data that support the findings of this article are openly available~\cite{repo}.
+
+\appendix
+
+\section{Off-ring waves and the coupling \texorpdfstring{$\Gamma(\theta)$}{Gamma(theta)}}\label{app:kappa}
+
+Let $P$ be the projection on the waves near the critical ring and $Q=1-P$.
+With $u=g_2(U+\kappa W)$, $PU=U$, $QW=W$, $T=g_2^2t$, and $e(\bm r)=\eps(\bm r)/g_2^2$, Eq.~\eqref{eq:sh} at $k=1$ becomes
+\begin{align}
+\partial_TU&=P\big[eU+\kappa eW+N\big]+\mathcal DU,\label{eq:U}\\
+\kappa\,\partial_TW&=Q\big[eU+\kappa eW+N\big]-(1+\nabla^2)^2W,\label{eq:W}\\
+N&=(U+\kappa W)^2-(U+\kappa W)^3,\nonumber
+\end{align}
+where $\mathcal D=-(1+\nabla^2)^2/g_2^2$ acts on waves near the ring.
+In the scaled coordinate $\bm X=g_2\bm r$ a wave with wave vector $\bm k_j+g_2\bm p$ has $\mathcal D=-(2\bm k_j\cdot\bm p+g_2p^2)^2$, which reduces to the diffusion term of Eq.~\eqref{eq:amp} for small $g_2$.
+The term $eU$ in Eq.~\eqref{eq:W} is small when $e(\bm r)$ varies slowly.
+Apart from the curvature $g_2p^2$ of the ring, $g_2$ enters only through $\kappa$, and always together with $W$ or its time derivative.
+The curvature is the likely origin of the weak dependence on $g_2$ that remains in the ring-only equation.
+
+For small $\kappa$ the field $W$ follows $U$ without delay, $W=(1+\nabla^2)^{-2}Q[U^2-U^3]$.
+Consider two waves, $U=Ae^{i\bm k\cdot\bm r}+Be^{i\bm k'\cdot\bm r}+{\rm c.c.}$, at an angle $\theta$.
+The part $Q[U^2]$ contains $|\bm q|=0$ with the amplitude $2(|A|^2+|B|^2)$ and $\bm k\pm\bm k'$ with $2AB$ and $2A\bar B$, for which $(1-q^2)^2=(1\pm2\cos\theta)^2$.
+Inserted into the term $2\kappa UW$ of Eq.~\eqref{eq:U}, they contribute to the equation for $B$ the terms
+\begin{equation}
+4\kappa\left[1+\frac1{(1+2\cos\theta)^2}+\frac1{(1-2\cos\theta)^2}\right]|A|^2B .
+\end{equation}
+Together with $-6|A|^2B$ from the cubic term this is $\Gamma(\theta)|A|^2B$ with Eq.~\eqref{eq:gamma}.
+The same steps give the coefficient $-3+\frac{38}{9}\kappa$ of $|A|^2A$, where $2\bm k$ contributes $\frac29\kappa$ and the mean $4\kappa$, and $-6+5\kappa$ between two waves of the same lattice, where the resonant sum lies on the ring and is excluded.
+Their combination $-15+\frac{128}{9}\kappa$ enters Eq.~\eqref{eq:sigma}.
+We verified Eq.~\eqref{eq:gamma} by projecting the nonlinear terms numerically at five angles; the values agree to four digits.
+The coefficient of $|A|^2A$ changes sign at $\kappa\approx0.7$, which shows that the expansion in $\kappa$ must not be used for $\kappa$ of order one.
+Equation~\eqref{eq:sigma} deviates from the exact rate by at most about 7\% for $\kappa\le0.25$.
+
+For the exact rate we solved for the stationary lattice with all harmonics up to the sixth shell by Newton iteration and diagonalized the linearized equation for perturbations $e^{i\bm k'\cdot\bm r}$ times a lattice-periodic function, with $|\bm k'|=1$ at $30^\circ$.
+$\sigma$ is the eigenvalue of the mode with the largest weight on the wave $\bm k'$; this mode is also the least damped one of its block.
+Including eight shells changes no digit given here.
+
+\section{Numerical details}\label{app:numerics}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig7_fractions.pdf}
+\caption{Single-crystal fractions behind the half radii of Table~\ref{tab:half}.
+(a)--(c)~Full equation, (d)--(f)~ring-only equation.
+Lines: fits with Eq.~\eqref{eq:logistic}.
+Each point: 48 spots; error bars: one standard error.}
+\label{fig:fractions}
+\end{figure*}
+
+\subsection{Integration and analysis}
+
+Equation~\eqref{eq:sh} is solved on a periodic square grid with spacing $\pi/4$, about nine points per lattice constant, and time step 0.5.
+The linear part $-(1-q^2)^2$ is integrated exactly, and $\eps u$ and the nonlinear terms are treated by the first-order exponential scheme~\cite{coxmatthews2002}.
+The factor $[\exp(L\Delta t)-1]/L$ must be evaluated without cancellation near the ring, where $L\to0$; in single precision a direct evaluation keeps waves there from growing.
+The box is chosen so that the pattern fits, with $256^2$ to $1024^2$ points.
+In the ring-only equation the decay rate of the waves outside $||\bm q|-1|=w$ is raised to 300, with a sharp boundary; a smooth boundary would leak damping into the ring.
+We used $w=0.33$ for $e\le0.2$ and $w=0.4$ for $e=0.4$.
+
+The local orientation is the phase of $u\,\mathcal F^{-1}[e^{6i\varphi_{\bm q}}\hat u(\bm q)]$, smoothed with a Gaussian of width $0.75a$, where $\varphi_{\bm q}$ is the direction of $\bm q$.
+The threshold $0.15g_2$ for the local rms value must scale with $g_2$ because the amplitude does; with a fixed threshold only the center of the pattern would be judged at small $g_2$.
+The single-crystal fraction is fitted by
+\begin{equation}
+p(R)=\frac{p_{\max}}{1+\exp[-s\ln(\Rh/R)]}
+\label{eq:logistic}
+\end{equation}
+with three parameters (Fig.~\ref{fig:fractions}).
+The ceiling $p_{\max}$ lies between 0.68 and 0.99, with the lowest values at $e=0.4$, except for the full equation at $e=0.2$, $\kappa=1.96$, where it is 0.45.
+Low ceilings mean that even small discs fail for some spots, and $\Rh$ is then less well defined.
+With the criterion $\Psi_6>0.90$ or 0.98 instead of 0.95, $\Rh$ changes by at most 6\% for the full equation, 12\% for the ring-only equation, and 19\% for the substituted equation.
+
+\subsection{Checks}\label{app:checks}
+
+\begin{table}[b]
+\caption{Checks of the discretization: number of single crystals among 48 runs of the full equation at $e=0.2$.
+The columns give $g_2$ and $R\sqrt{\eps_0}/a$.
+``Differing'' counts the runs whose verdict differs in the wider box.
+A dash means not computed.}
+\label{tab:checks}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$g_2$ & 1 & 1 & 1 & 0.5 & 0.5 & 0.35\\
+$R\sqrt{\eps_0}/a$ & 1.7 & 2.1 & 2.6 & 2.6 & 4.0 & 4.6\\
+\hline
+Reference & 38 & 30 & 11 & 47 & 23 & 16\\
+$\Delta t=0.25$ & 38 & 32 & 11 & --- & --- & ---\\
+$\Delta t=0.125$ & 38 & 32 & 11 & --- & --- & ---\\
+Grid spacing $\pi/6$ & 38 & 31 & 13 & --- & --- & ---\\
+Double precision & --- & 30 & 11 & --- & 23 & ---\\
+Box 1.5--2 times wider & --- & 30 & 11 & 47 & 23 & 18\\
+\quad Differing & --- & 0 & 0 & 0 & 0 & 2\\
+48 other spots & 30 & 25 & 10 & --- & --- & ---\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:checks} lists the checks.
+Changes of the time step, the grid, the precision, and the box move the counts by at most 2.
+In particular, rounding noise does not seed the foreign grains.
+Another set of spots moves the counts by up to 8.
+
+Table~\ref{tab:bands} shows which off-ring waves matter at $\kappa=1$.
+Two grains rotated by $\delta$ against each other mix into waves with $|\bm q|=2\cos(60^\circ\mp\delta/2)$, which lie between the ring and the harmonics of the lattice.
+Removing them helps less than removing the harmonics.
+
+\begin{table}[t]
+\caption{Single crystals among 48 runs when one group of off-ring waves is removed; $e=0.2$, $\kappa=1$.}
+\label{tab:bands}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & \multicolumn{2}{c}{$R\sqrt{\eps_0}/a$}\\
+Removed waves, $||\bm q|-1|$ & 2.6 & 3.2\\
+\hline
+None & 11 & 0\\
+0.35--0.5 & 15 & 0\\
+0.5--0.65 & 15 & 1\\
+0.35--0.65 (between two grains) & 24 & 5\\
+Above 0.65 (harmonics of the lattice) & 32 & 18\\
+Above 0.33 (ring only) & 38 & 28\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Planted nuclei}\label{app:nuclei}
+
+\begin{table}[t]
+\caption{Single-crystal fraction for planted nuclei with Gaussian radius $w$ (in units of $1/k$) in discs of radius $4a$, $6.5a$, and $8a$ (three numbers per entry); $\eps_0=0.2$, $g_2=1$, 12 runs per number, 24 for the nuclei with an isotropic part.
+The isotropic part is random noise near the critical ring, with the given rms value relative to the hexagonal part.}
+\label{tab:nuclei}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Nucleus & $w=2$ & $w=4$ & $w=8$\\
+\hline
+Perfect hexagon & 12/5/0 & 12/12/12 & 12/12/12\\
+Two waves $\times0.5$ & 12/5/0 & 12/12/12 & 12/12/12\\
+Two waves $\times0.25$ & 9/3/0 & 12/12/12 & 12/12/12\\
+One wave only & 3/0/0 & 4/0/0 & 7/11/12\\
+One wave turned by $20^\circ$ & 12/5/0 & 12/12/12 & 12/12/12\\
+One wave turned by $30^\circ$ & 3/0/0 & 12/12/11 & 12/12/12\\
+Isotropic part 0.3 & 24/10/0 & 24/24/24 & 24/24/24\\
+Isotropic part 1 & 19/4/0 & 21/21/18 & 24/24/24\\
+Isotropic part 2 & 16/1/0 & 22/12/10 & 9/9/8\\
+Isotropic only & 12/2/0 & 14/9/4 & 7/4/3\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The planted nuclei of Table~\ref{tab:nuclei} have a maximum of 0.3, the value at which we declare nucleation, and a random orientation and position relative to the center of the disc.
+Moderate changes of the lattice do not matter.
+The outcome changes when the isotropic part is as strong as the hexagonal part, or when the nucleus is narrow.
+
+\subsection{Two-lattice equations}
+
+Equations~\eqref{eq:two} are solved in the scaled units of Sec.~\ref{sec:model} on a grid with spacing 1.5, keeping the curvature $g_2p^2$ of the ring with $g_2=0.35$.
+A coarser grid with spacing 2 gives wrong thresholds.
+The foreign lattice counts as surviving if the area of each of its six grains exceeds $\xi^2$ at the end; other choices of this limit move the threshold by 5\% to 10\%.
+
+\subsection{Moving onset}
+
+The runs of Sec.~\ref{sec:conseq} use $\eps(r,t)=-0.05+\mu t-(\mu/v)r$, limited to the range from $-0.2$ to 0.3, on $512^2$ grids with additive noise $\langle\eta\eta'\rangle=2\times10^{-10}\delta(\bm r-\bm r')\delta(t-t')$ and independent noise in each of the 360 runs.
+The verdict is taken when the pattern first reaches 1.5 times the radius $v\ej/\mu$, but at most $22a$.
+The median $\ej$ near threshold is 0.200, 0.100, and 0.052 for $\mu=10^{-3}$, $3\times10^{-4}$, and $10^{-4}$, that is, $\ej^2/\mu=40$, 33, and 27.
+
+To see what the growth after nucleation does, we split 144 runs at $\mu=10^{-3}$ at the moment of nucleation.
+In one branch the disc went on growing, in the other it was frozen.
+The half value of $R\ej/4$, with $R$ the radius at nucleation, was 1.41 [1.27, 1.53] in the growing disc and 1.84 [1.67, 2.14] in the frozen one.
+In 22 runs only the frozen disc gave a single crystal, and in none only the growing one.
+Switching off the noise after nucleation changed no verdict.
+
+\bibliography{refs}
+
+\end{document}
