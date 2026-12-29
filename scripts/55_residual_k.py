@@ -2,6 +2,7 @@
 
 At e = eps0 / g2^2 = 0.2, g2 = 0.7 and 1.4, the same 48 spots: damping 300 instead of 30, and undamped windows
 | |k| - 1 | < 0.65, 0.4, 0.33 instead of 0.5 (the harmonics sit at 0.73 and 1).
+Correction (notes 5.52): with damping 300 the smooth edge (0.03) of the 0.4 and 0.33 windows also damps the ring; these two rows are not used.
 Usage: python 55_residual_k.py run | (no argument: table, data/residual_k.csv)
 """
 from _common import *
