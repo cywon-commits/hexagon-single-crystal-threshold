@@ -1,0 +1,9 @@
+case,e,foreign_over_lattice,largest x where foreign grains die,smallest x where they survive,peak area per arm / xi^2 at the former
+e = 0.2,0.2,0.9,4.6,4.73,13.0
+e = 0.4,0.4,0.9,4.73,4.86,21.1
+e = 0.1,0.1,0.9,5.14,5.29,6.8
+strength ratio 0.6,0.2,0.6,5.14,5.29,9.3
+angle 16 deg,0.2,0.9,5.75,5.91,19.8
+g2 = 0.2,0.2,0.9,4.86,5.0,17.0
+disc 1 - s^2,0.2,0.9,3.57,3.67,12.2
+disc 1 - s^4,0.2,0.9,3.19,3.28,12.4

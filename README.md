@@ -16,7 +16,8 @@ and note-section numbers are unchanged, so they have gaps.
   reverse gives 33. The field outside the nucleus is not needed.
 - **Threshold radius.** As $g_2^2/k^4\to0$ the threshold obeys the scaling law of the amplitude equations, $R_{1/2}\sqrt{\varepsilon_0}=F(\varepsilon_0/g_2^2)$, with
   $F(0.2)\approx4.5a$ and $F(0.4)\approx3.7a$. Waves off the critical ring, which enter through $\kappa=g_2^2/k^4$, lower it: to about half at $g_2=1$, where
-  $R_{1/2}\approx1.8\,k\xi^2$ is a useful empirical formula. The size of $F$ is not derived.
+  $R_{1/2}\approx1.8\,k\xi^2$ is a useful empirical formula. Grains of other orientation form in every disc; in small ones they shrink by
+  curvature before the edge of the pattern carries them to the rim. Two lattices in the $k$-free amplitude equations give 4.7-5.2 a for the threshold without a fit.
 - **Threshold speed of a ramp**: 0.120, 0.150, 0.156 for $\mu=10^{-3}$, $3\times10^{-4}$, $10^{-4}$, nearly independent of the ramp rate.
 - **For an experiment**: a surround at 1/10 of the central $\varepsilon$ is nearly harmless at any width tested, 1/4 costs a third of the single
   crystals, 1/2 all of them ($\varepsilon_0=0.2$, $g_2=1$).
@@ -128,6 +129,10 @@ The $\mu$ independence of the threshold speed was found in 34, withdrawn in 42 a
 57. **Small-$g_2$ limit and other $\varepsilon_0/g_2^2$ (corrects 54).** The order had been measured above a fixed amplitude 0.15; with 0.15 $g_2$ the half value at $g_2=0.35$ is 4.41 a, not
     above 4.6 a, and equals that of the ring-only equation (4.40 a). Both extrapolate to the same $F$ (4.6 and 4.4 a at $\varepsilon_0/g_2^2=0.2$, 3.6 and 3.7 a at 0.4). The
     one-parameter theory holds at 0.1, 0.2 and 0.4 within 25 %. Time step (down to 0.125) and grid ($\pi/6$) do not change the counts.
+58. **Mechanism: transient grains.** In the $k$-free amplitude equations of two lattices, foreign grains always form. Below $R\approx17\xi$ (4.7 a at $\varepsilon_0/g_2^2=0.2$; 4.8 at 0.4, 5.2 at 0.1)
+    they shrink and vanish, above it they reach the rim. The threshold hardly depends on the initial amplitude or the strength ratio; its weak
+    $\varepsilon_0/g_2^2$ dependence misses the measured $F(0.4)$ by 30 %. Full equation, $g_2=0.5$, 2.6 a: all 48 runs are polycrystals for a while, 47 end as single crystals.
+    Rounding noise is excluded (double precision gives the same counts).
 
 ## Layout
 
@@ -161,6 +166,8 @@ scripts/56_small_g2.py             run | (none: data/small_g2.csv)  constant eps
 scripts/57_offring_waves.py        run | (none: data/offring_waves.csv, fig49; needs 48, 51, 55)  narrow rings, selective damping; ~50 min
 scripts/59_one_parameter_theory.py run | (none: data/one_parameter_theory.csv, fig50; needs 48, 56, 57)  off-ring waves as one parameter; ~35 min
 scripts/60_second_e_and_checks.py  run A|B|C|D | (none: data/second_e.csv, fig51)  other eps0/g2^2, small g2, checks of the method; ~3 h; needs gcc and pyfftw
+scripts/61_transient_grains.py      run | (none: data/transient_grains.csv; needs 60)  order against time in the full equation; ~10 min
+scripts/62_two_orientations.py      [--rerun]  (data/two_orientations.csv, data/foreign_area_tracks.csv, fig52; needs 61)  two lattices, amplitude equations; ~4 min
 src/c/sh_etd.c                     time stepper of script 60 (compiled on first use)
 figures/   committed figures      data/   small result tables (CSV)      cache/   regenerable intermediates (git-ignored)
 ```

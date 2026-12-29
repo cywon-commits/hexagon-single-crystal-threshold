@@ -14,12 +14,20 @@ from scipy.ndimage import gaussian_filter
 
 A_LAT, NS, DX0 = 4 * np.pi / np.sqrt(3), 48, np.pi / 4
 SO = CACHE / 'sh_etd.so'; SRC = CACHE.parent / 'src' / 'c' / 'sh_etd.c'
-if not SO.exists() or SO.stat().st_mtime < SRC.stat().st_mtime:
-    subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', str(SRC), '-o', str(SO), '-ldl'], check=True)
-C = ctypes.CDLL(str(SO)); fp = np.ctypeslib.ndpointer(np.float32, flags='C')
-C.sh_run.argtypes = [ctypes.c_int, fp, fp, fp, fp, ctypes.c_float, ctypes.c_long]
 import pyfftw
-assert C.sh_init(glob.glob(os.path.join(os.path.dirname(pyfftw.__file__), '..', 'pyfftw.libs', 'libfftw3f-*'))[0].encode()) == 0
+
+
+def load(dbl):
+    so = SO.with_name('sh_etd_d.so') if dbl else SO
+    if not so.exists() or so.stat().st_mtime < SRC.stat().st_mtime:
+        subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', *(['-DDBL'] if dbl else []), str(SRC), '-o', str(so), '-ldl'], check=True)
+    L = ctypes.CDLL(str(so)); fp = np.ctypeslib.ndpointer(np.float64 if dbl else np.float32, flags='C')
+    L.sh_run.argtypes = [ctypes.c_int, fp, fp, fp, fp, ctypes.c_double if dbl else ctypes.c_float, ctypes.c_long]
+    assert L.sh_init(glob.glob(os.path.join(os.path.dirname(pyfftw.__file__), '..', 'pyfftw.libs', 'libfftw3-*' if dbl else 'libfftw3f-*'))[0].encode()) == 0
+    return L
+
+
+C, CD = load(False), load(True)
 
 
 def cases(e, kind, gk, dt=0.5, dx=DX0):
@@ -38,7 +46,8 @@ E4 = (cases(0.4, 'sh', {(1.0, _): (1.3, 1.7, 2.1, 2.6), (0.7, _): (2.1, 2.6, 3.2
 E1 = (cases(0.1, 'sh', {(1.4, _): (1.3, 1.7, 2.1, 2.6, 3.2), (1.0, _): (2.6, 3.2, 4.0, 5.0)}) + cases(0.1, 'th', {(1.4, 1.0): (2.6, 3.2, 4.0, 5.0), (1.0, 1.96): (1.3, 1.7, 2.1, 2.6, 3.2), (1.0, 0.49): (3.2, 4.0, 5.0, 6.0), (1.4, 0.49): (3.2, 4.0, 5.0, 6.0)})
       + cases(0.1, 'ring', {(1.4, _): (3.2, 4.0, 5.0, 6.0), (1.0, _): (3.2, 4.0, 5.0, 6.0)}) + cases(0.1, 'sh', {(0.7, _): (3.2, 4.0, 5.0, 6.0)}))
 D = [(0.2, 'sh', 1.0, _, x, 0.5, np.pi / 6, 'same') for x in (1.7, 2.1, 2.6)] + [(e, k, 1.0, _, x, 0.5, DX0, 'new') for e, k, x in ((0.2, 'sh', 1.7), (0.2, 'sh', 2.1), (0.2, 'sh', 2.6), (0.2, 'ring', 3.2), (0.2, 'ring', 4.0))]     # same spots on the finer grid; 48 new spots
-GROUPS = {'D': D, 'A': A, 'B': B, 'C': E4 + E1}
+F = [(0.2, k, g, _, x, 0.5, DX0, 'dbl') for k, g, xs in (('sh', 1.0, (2.1, 2.6)), ('ring', 1.0, (3.2, 4.0)), ('sh', 0.5, (3.2, 4.0, 4.6)), ('ring', 0.5, (4.0, 4.6)), ('sh', 0.35, (4.0, 4.6))) for x in xs]     # double precision: does rounding noise seed grains?
+GROUPS = {'F': F, 'D': D, 'A': A, 'B': B, 'C': E4 + E1}
 
 
 def name(c):
@@ -57,17 +66,18 @@ def job(c):
     e, kind, g, k, x, dt, dx = c[:7]; var = c[7] if len(c) > 7 else ''
     if name(c).exists():
         return c
+    ft = np.float64 if var == 'dbl' else np.float32
     e0 = e * g * g; R = x / np.sqrt(e0); half = R * A_LAT * (1 + 1 / (15 * e)) + 1.5 * A_LAT; N = next(n for n in (256, 320, 384, 512, 640, 768, 1024) if n * dx / 2 > half)
     KX, KY = np.meshgrid(2 * np.pi * np.fft.fftfreq(N, dx), 2 * np.pi * np.fft.rfftfreq(N, dx), indexing='ij'); K2 = KX ** 2 + KY ** 2; L0 = (1 - K2) ** 2; q = np.abs(np.sqrt(K2) - 1); off = q > W[e]
     L = -(L0 if kind == 'sh' else np.where(off, np.maximum(L0, 300.0), L0) if kind == 'ring' else np.where(off, L0 * g * g / k, L0)); z = np.abs(L) > 1e-10
-    Ex = np.exp(L * dt).astype(np.float32); Phi = np.where(z, np.expm1(L * dt) / np.where(z, L, 1), dt).astype(np.float32)
-    xs = np.arange(N) * dx - N * dx / 2; r = np.hypot(xs[:, None], xs[None]); eps = np.clip(e0 * (1 - r / (R * A_LAT)), -0.2 * g * g, None).astype(np.float32); steps = int((44.5 / e0 + 3 * R * A_LAT) / dt); out = []
+    Ex = np.exp(L * dt).astype(ft); Phi = np.where(z, np.expm1(L * dt) / np.where(z, L, 1), dt).astype(ft)
+    xs = np.arange(N) * dx - N * dx / 2; r = np.hypot(xs[:, None], xs[None]); eps = np.clip(e0 * (1 - r / (R * A_LAT)), -0.2 * g * g, None).astype(ft); steps = int((44.5 / e0 + 3 * R * A_LAT) / dt); out = []
     for s in range(NS):                                                            # the spot of script 47 (white noise 256^2, padded)
         w = np.random.default_rng(9000 + s + (1000 if var == 'new' else 0)).standard_normal((256, 256)); w = np.pad(w, (N - 256) // 2); iso = sfft.irfft2(sfft.rfft2(w) * (q < 0.15), s=(N, N)); iso /= iso.std() * (N / 256)
         if var == 'same':                                                          # spot made on the 256^2 grid (same box, 64 pi), Fourier interpolated
             q0 = 2 * np.pi * np.fft.fftfreq(256, DX0); q1 = 2 * np.pi * np.fft.rfftfreq(256, DX0); m = np.abs(np.hypot(q0[:, None], q1[None]) - 1) < 0.15; F = sfft.rfft2(np.random.default_rng(9000 + s).standard_normal((256, 256))) * m
             G_ = np.zeros((N, N // 2 + 1), complex); ii = np.r_[0:128, N - 128:N]; G_[ii, :129] = F; iso = sfft.irfft2(G_, s=(N, N)); iso /= iso.std()
-        u = np.ascontiguousarray((1e-6 * g * np.exp(-r ** 2 / 18) * iso).astype(np.float32)); C.sh_run(N, u, Ex, Phi, eps, g, steps); out.append(order(u, g, dx))
+        u = np.ascontiguousarray((1e-6 * g * np.exp(-r ** 2 / 18) * iso).astype(ft)); (CD if var == 'dbl' else C).sh_run(N, u, Ex, Phi, eps, g, steps); out.append(order(u, g, dx))
     np.save(name(c), np.array(out)); return c
 
 
